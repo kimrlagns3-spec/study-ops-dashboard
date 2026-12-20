@@ -22,7 +22,7 @@
     {
       "binding": "DB",
       "database_name": "studycafe-ops-dashboard",
-      "database_id": "REPLACE_WITH_YOUR_D1_UUID",
+      "database_id": "737bc946-2525-4941-a0a3-76c37742de58",
       "migrations_dir": "migrations"
     }
   ],
