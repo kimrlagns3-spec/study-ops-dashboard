@@ -1,0 +1,34 @@
+{
+  "name": "studycafe-ops-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "스카이지(StudyEasy Ops) — 스터디카페 다점포 운영 대시보드 (Cloudflare Workers + D1 + Vite/React)",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "build": "vite build",
+    "preview": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.worker.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "npm run build && wrangler deploy",
+    "verify:visual": "node scripts/visual-check.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "4.1.12",
+    "wrangler": "4.131.0"
+  }
+}

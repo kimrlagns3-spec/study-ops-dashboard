@@ -1,0 +1,36 @@
+// Cloudflare Workers + Static Assets + D1 설정
+// 배포 전 아래 D1 database_id 를 본인 Cloudflare 계정의 값으로 바꾸세요.
+//   npx wrangler d1 create studycafe-ops-dashboard
+//   → 출력된 database_id 를 REPLACE_WITH_YOUR_D1_UUID 자리에 붙여넣기
+// 로컬 실행(--local)에서는 database_id 가 더미여도 로컬 SQLite로 동작합니다.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studycafe-ops-dashboard",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "observability": { "enabled": false, "logs": { "enabled": false } },
+  "logpush": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "studycafe-ops-dashboard",
+      "database_id": "REPLACE_WITH_YOUR_D1_UUID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // 비워두면 웹훅 인증을 요구하지 않습니다. 대시보드 '연동 설정'에서도 바꿀 수 있습니다.
+    "KIOSK_API_KEY": "",
+    "KAKAO_WEBHOOK_TOKEN": "",
+    // D1 이 연결되지 않았거나 스키마가 없을 때 인메모리 시드로 자동 대체할지 여부
+    "ALLOW_MEMORY_FALLBACK": "true"
+  }
+}
